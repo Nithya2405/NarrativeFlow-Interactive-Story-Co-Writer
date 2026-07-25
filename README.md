@@ -1,21 +1,21 @@
-﻿# NarrativeFlow v2.0 ΓÇö AI Storytelling SaaS Platform
+# NarrativeFlow v2.0 — AI Storytelling SaaS Platform
 
-A production-ready, full-stack AI storytelling studio. Writers collaborate with a locally-running LLM to create immersive fiction ΓÇö fully private, fully owned by the user.
+A production-ready, full-stack AI storytelling studio. Writers collaborate with a locally-running LLM to create immersive fiction — fully private, fully owned by the user.
 
 ---
 
 ## Architecture
 
 ```
-ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
-Γöé                     NarrativeFlow Stack                      Γöé
-Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
-Γöé   Frontend   Γöé      Backend         Γöé     AI / Data          Γöé
-Γöé  Next.js 15  Γöé   FastAPI (Python)   Γöé   Ollama (local LLM)  Γöé
-Γöé  TypeScript  Γöé   SQLAlchemy ORM     Γöé   PostgreSQL 16        Γöé
-Γöé  Tailwind    Γöé   JWT Auth + bcrypt  Γöé                        Γöé
-Γöé  Zustand     Γöé   SSE Streaming      Γöé                        Γöé
-ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+┌─────────────────────────────────────────────────────────────┐
+│                     NarrativeFlow Stack                      │
+├──────────────┬──────────────────────┬───────────────────────┤
+│   Frontend   │      Backend         │     AI / Data          │
+│  Next.js 15  │   FastAPI (Python)   │   Ollama (local LLM)  │
+│  TypeScript  │   SQLAlchemy ORM     │   PostgreSQL 16        │
+│  Tailwind    │   JWT Auth + bcrypt  │                        │
+│  Zustand     │   SSE Streaming      │                        │
+└──────────────┴──────────────────────┴───────────────────────┘
 ```
 
 ---
@@ -24,65 +24,65 @@ A production-ready, full-stack AI storytelling studio. Writers collaborate with 
 
 ```
 narrativeflow-saas/
-Γö£ΓöÇΓöÇ backend/
-Γöé   Γö£ΓöÇΓöÇ app/
-Γöé   Γöé   Γö£ΓöÇΓöÇ main.py              ΓåÉ FastAPI app entry point
-Γöé   Γöé   Γö£ΓöÇΓöÇ api/
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ auth.py          ΓåÉ Register / Login / JWT refresh
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ projects.py      ΓåÉ Story project CRUD
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ characters.py    ΓåÉ Character CRUD
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ generate.py      ΓåÉ SSE streaming generation
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ export.py        ΓåÉ TXT + PDF export
-Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ memory.py        ΓåÉ Memory compression
-Γöé   Γöé   Γö£ΓöÇΓöÇ core/
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ config.py        ΓåÉ Environment settings
-Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ security.py      ΓåÉ JWT + bcrypt
-Γöé   Γöé   Γö£ΓöÇΓöÇ db/
-Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ session.py       ΓåÉ Async SQLAlchemy engine
-Γöé   Γöé   Γö£ΓöÇΓöÇ models/
-Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ __init__.py      ΓåÉ User, Project, Character, Message
-Γöé   Γöé   Γö£ΓöÇΓöÇ schemas/
-Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ __init__.py      ΓåÉ Pydantic v2 schemas
-Γöé   Γöé   ΓööΓöÇΓöÇ services/
-Γöé   Γöé       Γö£ΓöÇΓöÇ ollama.py        ΓåÉ LLM client + prompt assembly
-Γöé   Γöé       Γö£ΓöÇΓöÇ memory.py        ΓåÉ Hot/warm/cold memory system
-Γöé   Γöé       ΓööΓöÇΓöÇ validation.py    ΓåÉ 3-layer scope guard
-Γöé   Γö£ΓöÇΓöÇ alembic/                 ΓåÉ Database migrations
-Γöé   Γö£ΓöÇΓöÇ requirements.txt
-Γöé   ΓööΓöÇΓöÇ Dockerfile
-Γöé
-Γö£ΓöÇΓöÇ frontend/
-Γöé   Γö£ΓöÇΓöÇ src/
-Γöé   Γöé   Γö£ΓöÇΓöÇ app/
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ layout.tsx       ΓåÉ Root layout + fonts
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ globals.css      ΓåÉ Design tokens + animations
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ page.tsx         ΓåÉ Redirect root
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ auth/page.tsx    ΓåÉ Login / Register
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ dashboard/page.tsx ΓåÉ Story grid dashboard
-Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ story/[id]/page.tsx ΓåÉ Main writing workspace
-Γöé   Γöé   Γö£ΓöÇΓöÇ components/
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ story/
-Γöé   Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ StorySidebar.tsx   ΓåÉ Settings, model, memory
-Γöé   Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ MessageList.tsx    ΓåÉ Glassmorphism chat bubbles
-Γöé   Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ InputBar.tsx       ΓåÉ Prompt + action buttons
-Γöé   Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ StoryStats.tsx     ΓåÉ Right-panel statistics
-Γöé   Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ PitchPanel.tsx     ΓåÉ AI story pitch generator
-Γöé   Γöé   Γöé   Γö£ΓöÇΓöÇ character/
-Γöé   Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ CharacterPanel.tsx ΓåÉ Character CRUD
-Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ layout/
-Γöé   Γöé   Γöé       ΓööΓöÇΓöÇ Providers.tsx      ΓåÉ Auth guard + context
-Γöé   Γöé   Γö£ΓöÇΓöÇ store/
-Γöé   Γöé   Γöé   ΓööΓöÇΓöÇ auth.ts          ΓåÉ Zustand auth store (persisted)
-Γöé   Γöé   ΓööΓöÇΓöÇ lib/
-Γöé   Γöé       ΓööΓöÇΓöÇ api.ts           ΓåÉ Typed API client
-Γöé   Γö£ΓöÇΓöÇ package.json
-Γöé   Γö£ΓöÇΓöÇ tailwind.config.js
-Γöé   Γö£ΓöÇΓöÇ next.config.js
-Γöé   ΓööΓöÇΓöÇ Dockerfile
-Γöé
-Γö£ΓöÇΓöÇ docker-compose.yml
-Γö£ΓöÇΓöÇ .env.example
-ΓööΓöÇΓöÇ README.md
+├── backend/
+│   ├── app/
+│   │   ├── main.py              ← FastAPI app entry point
+│   │   ├── api/
+│   │   │   ├── auth.py          ← Register / Login / JWT refresh
+│   │   │   ├── projects.py      ← Story project CRUD
+│   │   │   ├── characters.py    ← Character CRUD
+│   │   │   ├── generate.py      ← SSE streaming generation
+│   │   │   ├── export.py        ← TXT + PDF export
+│   │   │   └── memory.py        ← Memory compression
+│   │   ├── core/
+│   │   │   ├── config.py        ← Environment settings
+│   │   │   └── security.py      ← JWT + bcrypt
+│   │   ├── db/
+│   │   │   └── session.py       ← Async SQLAlchemy engine
+│   │   ├── models/
+│   │   │   └── __init__.py      ← User, Project, Character, Message
+│   │   ├── schemas/
+│   │   │   └── __init__.py      ← Pydantic v2 schemas
+│   │   └── services/
+│   │       ├── ollama.py        ← LLM client + prompt assembly
+│   │       ├── memory.py        ← Hot/warm/cold memory system
+│   │       └── validation.py    ← 3-layer scope guard
+│   ├── alembic/                 ← Database migrations
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── layout.tsx       ← Root layout + fonts
+│   │   │   ├── globals.css      ← Design tokens + animations
+│   │   │   ├── page.tsx         ← Redirect root
+│   │   │   ├── auth/page.tsx    ← Login / Register
+│   │   │   ├── dashboard/page.tsx ← Story grid dashboard
+│   │   │   └── story/[id]/page.tsx ← Main writing workspace
+│   │   ├── components/
+│   │   │   ├── story/
+│   │   │   │   ├── StorySidebar.tsx   ← Settings, model, memory
+│   │   │   │   ├── MessageList.tsx    ← Glassmorphism chat bubbles
+│   │   │   │   ├── InputBar.tsx       ← Prompt + action buttons
+│   │   │   │   ├── StoryStats.tsx     ← Right-panel statistics
+│   │   │   │   └── PitchPanel.tsx     ← AI story pitch generator
+│   │   │   ├── character/
+│   │   │   │   └── CharacterPanel.tsx ← Character CRUD
+│   │   │   └── layout/
+│   │   │       └── Providers.tsx      ← Auth guard + context
+│   │   ├── store/
+│   │   │   └── auth.ts          ← Zustand auth store (persisted)
+│   │   └── lib/
+│   │       └── api.ts           ← Typed API client
+│   ├── package.json
+│   ├── tailwind.config.js
+│   ├── next.config.js
+│   └── Dockerfile
+│
+├── docker-compose.yml
+├── .env.example
+└── README.md
 ```
 
 ---
@@ -111,7 +111,7 @@ messages
 
 ---
 
-## Quick Start ΓÇö Local Development
+## Quick Start — Local Development
 
 ### Prerequisites
 - Docker Desktop (or Docker + Docker Compose)
@@ -124,7 +124,7 @@ messages
 git clone https://github.com/yourname/narrativeflow-saas
 cd narrativeflow-saas
 cp .env.example .env
-# Edit .env ΓÇö set strong POSTGRES_PASSWORD and JWT_SECRET_KEY
+# Edit .env — set strong POSTGRES_PASSWORD and JWT_SECRET_KEY
 
 # 2. Start all services
 docker compose up -d
@@ -197,14 +197,14 @@ npm run dev
 ## Key Design Decisions
 
 ### Memory System (Hot / Warm / Cold)
-- **Hot** (last 8 turns verbatim) ΓÇö always in the prompt
-- **Warm** (Ollama-compressed summary) ΓÇö triggers at 20+ messages, stored in `projects.warm_memory`
-- **Cold** (all messages in DB) ΓÇö never deleted unless user requests; available for re-summarisation
+- **Hot** (last 8 turns verbatim) — always in the prompt
+- **Warm** (Ollama-compressed summary) — triggers at 20+ messages, stored in `projects.warm_memory`
+- **Cold** (all messages in DB) — never deleted unless user requests; available for re-summarisation
 
 ### 3-Layer Scope Validation
-1. **Regex guard** ΓÇö instant reject for code, URLs, math expressions
-2. **Heuristic score** ΓÇö STORY vs OFF_TOPIC keyword ratio
-3. **LLM classifier** ΓÇö only fires for ambiguous prompts (0.20ΓÇô0.65 score band)
+1. **Regex guard** — instant reject for code, URLs, math expressions
+2. **Heuristic score** — STORY vs OFF_TOPIC keyword ratio
+3. **LLM classifier** — only fires for ambiguous prompts (0.20–0.65 score band)
 
 ### SSE Streaming
 - Frontend uses `fetch()` + `ReadableStream` (not `EventSource`) for POST support with Bearer auth
@@ -215,7 +215,7 @@ npm run dev
 ### Security
 - bcrypt (12 rounds) for passwords
 - RS256-signed JWTs (access: 24h, refresh: 30d)
-- Row-level user isolation ΓÇö every query filters by `user_id`
+- Row-level user isolation — every query filters by `user_id`
 - slowapi rate limiting on all endpoints
 - CORS restricted to configured origins
 
@@ -227,9 +227,9 @@ npm run dev
 
 ```bash
 # 1. Generate strong secrets
-openssl rand -hex 64  # ΓåÆ JWT_SECRET_KEY
-openssl rand -hex 64  # ΓåÆ SECRET_KEY
-openssl rand -base64 32  # ΓåÆ POSTGRES_PASSWORD
+openssl rand -hex 64  # → JWT_SECRET_KEY
+openssl rand -hex 64  # → SECRET_KEY
+openssl rand -base64 32  # → POSTGRES_PASSWORD
 
 # 2. Set all env vars in your cloud dashboard
 
@@ -253,14 +253,14 @@ DEBUG=false
 
 ## Roadmap
 
-### Phase 2 ΓÇö Enhanced Writing Tools
+### Phase 2 — Enhanced Writing Tools
 - [ ] Inline story editing (not just chat)
 - [ ] Chapter / scene structure
 - [ ] Story outline generator
 - [ ] Scene-level memory (not just project-level)
 - [ ] Writing streak / analytics
 
-### Phase 3 ΓÇö Multi-User SaaS
+### Phase 3 — Multi-User SaaS
 - [ ] Stripe subscription billing
 - [ ] Team / collaboration features
 - [ ] Cloud LLM option (Anthropic / OpenAI)

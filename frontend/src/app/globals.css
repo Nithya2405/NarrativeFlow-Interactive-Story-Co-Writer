@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ──────────────────────────────────────────────────────────── */
+:root {
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-dm-sans:   'DM Sans', system-ui, sans-serif;
+
+  --gold:       #C9A84C;
+  --gold-dim:   #8B6914;
+  --bg-base:    #09090D;
+  --bg-card:    rgba(255,255,255,0.038);
+  --bg-sidebar: rgba(10,10,15,0.97);
+  --border:     rgba(255,255,255,0.09);
+  --border-hi:  rgba(255,255,255,0.16);
+  --text-hi:    #F0EBE0;
+  --text-mid:   #9A9080;
+  --text-lo:    #5A5248;
+  --teal:       #1A6B50;
+  --teal-lt:    #A0E4C4;
+  --radius:     14px;
+}
+
+/* ── Typography ─────────────────────────────────────────────────────────────── */
+.font-prose {
+  font-family: var(--font-cormorant);
+  font-size: 1.08rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+
+/* ── Glassmorphism ──────────────────────────────────────────────────────────── */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border);
+}
+
+.glass-hover:hover {
+  border-color: var(--border-hi);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.gold-top-rule::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.35;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.10); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.20); }
+
+/* ── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes fadeIn   { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn  { from { opacity: 0; transform: translateY(6px);  } to { opacity: 1; transform: translateY(0); } }
+@keyframes float    { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes blink    { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes shimmer  { 0% { background-position: -600px 0; } 100% { background-position: 600px 0; } }
+@keyframes pulse-gold { 0%,100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.4); } 50% { box-shadow: 0 0 0 8px rgba(201,168,76,0); } }
+
+.animate-fade-in  { animation: fadeIn  0.4s ease both; }
+.animate-slide-in { animation: slideIn 0.3s ease both; }
+.animate-float    { animation: float   4s ease-in-out infinite; }
+.animate-blink    { animation: blink   0.9s step-end infinite; }
+.animate-pulse-gold { animation: pulse-gold 2s ease-in-out infinite; }
+
+.skeleton {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.10) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 1200px 100%;
+  animation: shimmer 2s infinite linear;
+  border-radius: 4px;
+}
+
+/* ── SSE cursor ─────────────────────────────────────────────────────────────── */
+.cursor::after {
+  content: "▌";
+  color: var(--gold);
+  animation: blink 0.9s step-end infinite;
+  margin-left: 2px;
+}

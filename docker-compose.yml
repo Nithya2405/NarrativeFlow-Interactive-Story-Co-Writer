@@ -1,0 +1,95 @@
+version: "3.9"
+
+# ── NarrativeFlow SaaS Stack ─────────────────────────────────────────────────
+# Services: postgres, backend (FastAPI), frontend (Next.js), ollama
+# Usage: docker compose up -d
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+
+  # ── PostgreSQL 16 ──────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: narrativeflow-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       narrativeflow
+      POSTGRES_USER:     narrativeflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme_in_production}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U narrativeflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── FastAPI Backend ────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: narrativeflow-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL:    postgresql+asyncpg://narrativeflow:${POSTGRES_PASSWORD:-changeme_in_production}@postgres:5432/narrativeflow
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://ollama:11434}
+      JWT_SECRET_KEY:  ${JWT_SECRET_KEY:-please_change_in_production_use_openssl_rand_hex_64}
+      SECRET_KEY:      ${SECRET_KEY:-please_change_in_production_use_openssl_rand_hex_64}
+      DEBUG:           ${DEBUG:-false}
+      CORS_ORIGINS:    '["http://localhost:3000","https://${DOMAIN:-narrativeflow.app}"]'
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # ── Next.js Frontend ───────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api}
+    container_name: narrativeflow-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000/api}
+    ports:
+      - "3000:3000"
+
+  # ── Ollama (local LLM inference) ───────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: narrativeflow-ollama
+    restart: unless-stopped
+    volumes:
+      - ollama_data:/root/.ollama
+    ports:
+      - "11434:11434"
+    # GPU support (uncomment if NVIDIA GPU available):
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  postgres_data:
+  ollama_data:
+
+networks:
+  default:
+    name: narrativeflow-network
